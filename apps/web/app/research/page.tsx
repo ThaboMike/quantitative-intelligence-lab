@@ -1,14 +1,12 @@
 import { GlassCard } from "@/components/layout/GlassCard";
 import Link from "next/link";
 
-const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
-
 const papers = [
   {
     title: "Pension Funding Ratio Dynamics Under Stochastic Discount Rates",
     date: "June 2026",
     type: "Working Paper",
-    href: `${base}/research/pension-funding-dynamics/`,
+    href: "/research/pension-funding-dynamics/",
   },
 ];
 

@@ -1,8 +1,6 @@
 import { GlassCard } from "@/components/layout/GlassCard";
 import Link from "next/link";
 
-const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
-
 const demos = [
   {
     title: "Portfolio Overview",
@@ -29,7 +27,7 @@ export default function AnalyticsPage() {
             <h2 className="mb-2 text-lg font-semibold">{demo.title}</h2>
             <p className="mb-4 text-sm text-qil-muted">{demo.description}</p>
             <Link
-              href={`${base}${demo.href}`}
+              href={demo.href}
               className="glass-btn glass-btn-blue inline-block text-sm"
             >
               Open Demo

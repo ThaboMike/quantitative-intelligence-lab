@@ -5,8 +5,6 @@ import { PortfolioChart } from "@/components/charts/PortfolioChart";
 import { Sparkline } from "@/components/charts/Sparkline";
 import { getPortfolioData } from "@/lib/data/loaders";
 
-const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
-
 const units = [
   {
     icon: FileText,
@@ -64,14 +62,14 @@ export default function HomePage() {
           </p>
           <div className="flex flex-wrap gap-4 pt-2">
             <Link
-              href={`${base}/research/`}
+              href="/research/"
               className="glass-btn glass-btn-blue inline-flex items-center gap-2"
             >
               <FileText className="h-4 w-4" />
               View Research
             </Link>
             <Link
-              href={`${base}/demos/portfolio/`}
+              href="/demos/portfolio/"
               className="glass-btn glass-btn-purple inline-flex items-center gap-2"
             >
               <LayoutDashboard className="h-4 w-4" />
@@ -93,7 +91,7 @@ export default function HomePage() {
             <h3 className="mb-2 text-lg font-semibold">{unit.title}</h3>
             <p className="mb-6 flex-1 text-sm text-qil-muted">{unit.description}</p>
             <Link
-              href={`${base}${unit.href}`}
+              href={unit.href}
               className={`inline-flex items-center gap-1 text-sm font-medium ${unit.color} hover:underline`}
             >
               {unit.linkLabel}

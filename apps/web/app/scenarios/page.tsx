@@ -1,8 +1,6 @@
 import { GlassCard } from "@/components/layout/GlassCard";
 import Link from "next/link";
 
-const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
-
 export default function ScenariosPage() {
   return (
     <div className="mx-auto max-w-7xl px-6 py-12">
@@ -17,7 +15,7 @@ export default function ScenariosPage() {
           Multi-factor stress scenario examining portfolio sensitivity to parallel
           yield curve shifts and credit spread widening.
         </p>
-        <Link href={`${base}/research/`} className="text-sm text-qil-purple hover:underline">
+        <Link href="/research/" className="text-sm text-qil-purple hover:underline">
           View scenario report →
         </Link>
       </GlassCard>

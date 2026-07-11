@@ -1,12 +1,10 @@
 import Link from "next/link";
 import { GlassCard } from "@/components/layout/GlassCard";
 
-const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
-
 export default function PensionPaperPage() {
   return (
     <div className="mx-auto max-w-7xl px-6 py-12">
-      <Link href={`${base}/research/`} className="mb-4 inline-block text-sm text-qil-blue hover:underline">
+      <Link href="/research/" className="mb-4 inline-block text-sm text-qil-blue hover:underline">
         ← Back to Research
       </Link>
       <h1 className="mb-2 text-3xl font-bold">
