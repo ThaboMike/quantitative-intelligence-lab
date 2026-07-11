@@ -1,0 +1,4 @@
+slug: portfolio-overview
+dashboard_type: portfolio
+chart_types:
+  - line

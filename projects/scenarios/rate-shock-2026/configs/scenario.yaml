@@ -1,0 +1,5 @@
+project_slug: rate-shock-2026
+scenario_type: stress_test
+horizon: 12M
+frequency: monthly
+asset_class: multi_asset

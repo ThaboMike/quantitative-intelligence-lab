@@ -1,0 +1,11 @@
+# Research paper project Makefile
+.PHONY: lint test render
+
+lint:
+	ruff check src tests
+
+test:
+	pytest tests -v
+
+render:
+	quarto render reports/paper.qmd

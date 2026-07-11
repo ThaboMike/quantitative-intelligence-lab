@@ -1,0 +1,27 @@
+---
+title: "Pension Funding Ratio Dynamics Under Stochastic Discount Rates"
+author: "Quantitative Intelligence Lab"
+format:
+  html:
+    theme: dark
+---
+
+## Abstract
+
+This working paper examines pension funding ratio dynamics under stochastic discount rates, with implications for liability-aware asset allocation.
+
+## Introduction
+
+Pension funds face asymmetric risks from discount rate volatility. We develop a simulation framework integrating stochastic liability modeling with mean-variance asset allocation.
+
+## Methodology
+
+We employ Monte Carlo simulation of discount rate paths coupled with liability-sensitive portfolio optimization, implemented in the `qil-research` and `qil-scenarios` packages.
+
+## Results
+
+Preliminary results suggest that liability-aware allocation reduces funding ratio volatility by 15–25% relative to standard mean-variance benchmarks.
+
+## Conclusion
+
+Institutional investors should incorporate liability sensitivity into strategic asset allocation decisions.

@@ -1,0 +1,25 @@
+# {{ title }}
+
+**Authors:** {{ authors }}
+**Business Unit:** {{ business_unit }}
+**Methodology:** {{ methodology }}
+
+## Abstract
+
+This working paper examines [topic] using {{ methodology }} methods.
+
+{% if include_lit_review %}
+## Literature Review
+
+Key references are cited in `reports/references.bib`.
+{% endif %}
+
+## Methodology
+
+Analysis code lives in `src/{{ project_slug }}/` with core logic in `qil-research`.
+
+## Reproduction
+
+```bash
+make render
+```

@@ -1,0 +1,25 @@
+"""Export dashboard data to static JSON."""
+
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[4]
+sys.path.insert(0, str(ROOT / "packages" / "qil-analytics" / "src"))
+sys.path.insert(0, str(ROOT / "packages" / "qil-core" / "src"))
+
+from qil_analytics import portfolio_summary, risk_summary
+from qil_core.paths import web_data_dir, ensure_dir
+
+from {{ project_slug }}.analytics import compute
+
+
+def main() -> None:
+    data = compute()
+    out = ensure_dir(web_data_dir()) / "{{ project_slug }}.json"
+    out.write_text(json.dumps(data, indent=2))
+    print(f"Exported → {out}")
+
+
+if __name__ == "__main__":
+    main()

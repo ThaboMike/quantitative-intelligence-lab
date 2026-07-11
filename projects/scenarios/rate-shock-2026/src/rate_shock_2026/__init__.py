@@ -1,0 +1,1 @@
+"""Rate shock scenario study."""

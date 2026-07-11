@@ -1,0 +1,12 @@
+"""{{ scenario_type }} scenario for {{ project_slug }}."""
+
+from qil_scenarios import run_stress_test, run_monte_carlo
+
+
+def run_scenario() -> dict:
+    if "{{ scenario_type }}" == "monte_carlo":
+        return run_monte_carlo()
+    return run_stress_test(
+        scenarios={"mild": -0.05, "severe": -0.15},
+        base_portfolio={"equities": 0.6, "bonds": 0.4},
+    )

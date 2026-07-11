@@ -1,0 +1,81 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-qil}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-qil_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-qil}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infrastructure/docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U qil"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile.api
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql://qil:qil_dev_password@postgres:5432/qil}
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://localhost:8080}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  precompute:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile.precompute
+    volumes:
+      - ./apps/web/public/data:/app/apps/web/public/data
+      - ./projects:/app/projects
+
+  web-builder:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile.web-builder
+      args:
+        NEXT_PUBLIC_BASE_PATH: ${NEXT_PUBLIC_BASE_PATH:-}
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+    volumes:
+      - ./apps/web/out:/output
+    depends_on:
+      precompute:
+        condition: service_completed_successfully
+    entrypoint: ["sh", "-c", "cp -r /export/. /output/"]
+
+  jupyter:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile.jupyter
+    ports:
+      - "8888:8888"
+    environment:
+      JUPYTER_TOKEN: ${JUPYTER_TOKEN:-qil-dev}
+    volumes:
+      - ./notebooks:/home/jovyan/notebooks
+      - ./packages:/home/jovyan/packages
+      - ./projects:/home/jovyan/projects
+
+volumes:
+  postgres_data:

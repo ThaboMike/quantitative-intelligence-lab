@@ -1,0 +1,42 @@
+[project]
+name = "quantitative-intelligence-lab"
+version = "0.1.0"
+description = "AI-native Quantitative Intelligence Lab monorepo"
+readme = "README.md"
+requires-python = ">=3.12"
+
+[tool.uv.workspace]
+members = [
+    "packages/qil-core",
+    "packages/qil-research",
+    "packages/qil-scenarios",
+    "packages/qil-analytics",
+    "apps/api",
+    "projects/research/*",
+    "projects/scenarios/*",
+    "projects/analytics/*",
+]
+
+[tool.uv]
+dev-dependencies = [
+    "ruff>=0.8",
+    "pytest>=8.0",
+    "mypy>=1.13",
+    "copier>=9.4",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["packages", "apps/api", "projects"]
+pythonpath = ["packages/qil-core/src", "packages/qil-research/src", "packages/qil-scenarios/src", "packages/qil-analytics/src"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = false
+ignore_missing_imports = true

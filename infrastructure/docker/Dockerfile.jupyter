@@ -1,0 +1,7 @@
+FROM jupyter/scipy-notebook:latest
+USER root
+RUN pip install --no-cache-dir uv
+COPY packages /home/jovyan/packages
+COPY notebooks /home/jovyan/notebooks
+ENV PYTHONPATH=/home/jovyan/packages/qil-core/src:/home/jovyan/packages/qil-research/src:/home/jovyan/packages/qil-scenarios/src:/home/jovyan/packages/qil-analytics/src
+WORKDIR /home/jovyan

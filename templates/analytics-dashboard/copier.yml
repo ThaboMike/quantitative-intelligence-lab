@@ -1,0 +1,32 @@
+project_slug:
+  type: str
+  help: URL-safe dashboard identifier
+
+title:
+  type: str
+  default: "Analytics Dashboard"
+
+dashboard_type:
+  type: str
+  choices:
+    - risk
+    - portfolio
+    - pension
+    - forecast
+  default: portfolio
+
+chart_types:
+  type: str
+  multiselect: true
+  choices:
+    - line
+    - heatmap
+    - waterfall
+    - treemap
+  default:
+    - line
+
+_subdirectory: project
+
+_tasks:
+  - "echo 'Dashboard {{ project_slug }} created. Run export_data.py then rebuild site.'"

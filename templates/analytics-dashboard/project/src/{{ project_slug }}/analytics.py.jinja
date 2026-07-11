@@ -1,0 +1,9 @@
+"""Dashboard analytics for {{ project_slug }}."""
+
+from qil_analytics import portfolio_summary, risk_summary
+
+
+def compute() -> dict:
+    if "{{ dashboard_type }}" == "risk":
+        return risk_summary()
+    return portfolio_summary()

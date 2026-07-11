@@ -1,0 +1,6 @@
+from {{ project_slug }} import run_analysis
+
+
+def test_run_analysis():
+    result = run_analysis()
+    assert result["project"] == "{{ project_slug }}"

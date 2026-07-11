@@ -1,0 +1,43 @@
+project_slug:
+  type: str
+  help: URL-safe project identifier (e.g. pension-funding-2026)
+
+title:
+  type: str
+  help: Paper title
+
+authors:
+  type: str
+  default: "Quantitative Intelligence Lab"
+
+business_unit:
+  type: str
+  choices:
+    - research
+    - scenarios
+  default: research
+
+methodology:
+  type: str
+  choices:
+    - econometric
+    - macro
+    - pension
+    - cyber
+  default: econometric
+
+output_format:
+  type: str
+  choices:
+    - quarto-pdf
+    - quarto-html
+  default: quarto-html
+
+include_lit_review:
+  type: bool
+  default: true
+
+_subdirectory: project
+
+_tasks:
+  - "echo 'Research paper project {{ project_slug }} created. Run: make render'"

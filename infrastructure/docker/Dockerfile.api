@@ -1,0 +1,26 @@
+FROM python:3.12-slim AS base
+WORKDIR /app
+RUN pip install --no-cache-dir uv
+
+FROM base AS deps
+COPY pyproject.toml ./
+COPY packages/qil-core/pyproject.toml packages/qil-core/
+COPY packages/qil-research/pyproject.toml packages/qil-research/
+COPY packages/qil-scenarios/pyproject.toml packages/qil-scenarios/
+COPY packages/qil-analytics/pyproject.toml packages/qil-analytics/
+COPY apps/api/pyproject.toml apps/api/
+COPY packages/qil-core/src packages/qil-core/src
+COPY packages/qil-analytics/src packages/qil-analytics/src
+COPY apps/api/app apps/api/app
+RUN uv pip install --system -e packages/qil-core -e packages/qil-analytics -e apps/api \
+    "fastapi>=0.115" "uvicorn[standard]>=0.32" "sqlalchemy>=2.0" "asyncpg>=0.30" "redis>=5.2" \
+    "pydantic-settings>=2.6" "numpy>=2.1" "pandas>=2.2"
+
+FROM base AS runtime
+COPY --from=deps /usr/local/lib/python3.12/site-packages /usr/local/lib/python3.12/site-packages
+COPY packages packages
+COPY apps/api apps/api
+COPY pyproject.toml .
+ENV PYTHONPATH=/app/packages/qil-core/src:/app/packages/qil-analytics/src:/app/apps/api
+EXPOSE 8000
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--app-dir", "/app/apps/api"]

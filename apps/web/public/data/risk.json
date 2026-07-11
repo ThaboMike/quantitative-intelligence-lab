@@ -1,0 +1,10 @@
+{
+  "title": "Risk Analytics",
+  "var_95_1d": -2.54,
+  "var_99_1d": -3.22,
+  "var_benchmark": -2.31,
+  "cvar_95": -3.3,
+  "max_drawdown": -12.4,
+  "beta": 0.87,
+  "tracking_error": 2.1
+}

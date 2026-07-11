@@ -1,0 +1,34 @@
+project_slug:
+  type: str
+  help: URL-safe project identifier
+
+title:
+  type: str
+  default: "Scenario Study"
+
+scenario_type:
+  type: str
+  choices:
+    - monte_carlo
+    - var
+    - bayesian
+    - stress_test
+    - dsge
+  default: stress_test
+
+horizon:
+  type: str
+  default: "12M"
+
+frequency:
+  type: str
+  default: monthly
+
+asset_class:
+  type: str
+  default: multi_asset
+
+_subdirectory: project
+
+_tasks:
+  - "echo 'Scenario study {{ project_slug }} created'"

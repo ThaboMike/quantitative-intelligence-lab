@@ -1,0 +1,12 @@
+FROM python:3.12-slim
+WORKDIR /app
+RUN pip install --no-cache-dir uv numpy pandas pyyaml
+COPY pyproject.toml ./
+COPY packages/qil-core/src /app/packages/qil-core/src
+COPY packages/qil-analytics/src /app/packages/qil-analytics/src
+COPY packages/qil-scenarios/src /app/packages/qil-scenarios/src
+COPY scripts/precompute-data.py /app/scripts/precompute-data.py
+COPY projects /app/projects
+ENV PYTHONPATH=/app/packages/qil-core/src:/app/packages/qil-analytics/src:/app/packages/qil-scenarios/src
+ENV QIL_OUTPUT_DIR=/app/apps/web/public/data
+CMD ["python", "/app/scripts/precompute-data.py"]
