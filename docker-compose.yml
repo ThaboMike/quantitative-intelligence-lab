@@ -9,7 +9,7 @@ services:
       - postgres_data:/var/lib/postgresql/data
       - ./infrastructure/docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
     ports:
-      - "5432:5432"
+      - "5433:5432"
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U qil"]
       interval: 5s
@@ -31,7 +31,7 @@ services:
       context: .
       dockerfile: infrastructure/docker/Dockerfile.api
     ports:
-      - "8000:8000"
+      - "8001:8000"
     environment:
       DATABASE_URL: ${DATABASE_URL:-postgresql://qil:qil_dev_password@postgres:5432/qil}
       REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
@@ -46,8 +46,10 @@ services:
     build:
       context: .
       dockerfile: infrastructure/docker/Dockerfile.precompute
+    environment:
+      QIL_OUTPUT_DIR: /output
     volumes:
-      - ./apps/web/public/data:/app/apps/web/public/data
+      - ./apps/web/public/data:/output
       - ./projects:/app/projects
 
   web-builder:
