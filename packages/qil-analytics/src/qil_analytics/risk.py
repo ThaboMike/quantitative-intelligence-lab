@@ -1,27 +1,47 @@
-"""Risk analytics."""
+"""Risk analytics grounded in real historical market data."""
 
 import json
 from pathlib import Path
 
 import numpy as np
 
-from qil_core.paths import web_data_dir, ensure_dir
+from qil_analytics._market import (
+    TRADING_DAYS_PER_YEAR,
+    benchmark_daily_returns,
+    portfolio_daily_returns,
+)
+from qil_core.paths import ensure_dir, web_data_dir
 
 
 def risk_summary() -> dict:
-    rng = np.random.default_rng(7)
-    returns = rng.normal(0.0003, 0.015, 252)
-    var_95 = float(np.percentile(returns, 5) * 100)
-    var_99 = float(np.percentile(returns, 1) * 100)
+    benchmark_returns = benchmark_daily_returns()
+    portfolio_returns = portfolio_daily_returns(benchmark_returns)
+    benchmark_array = benchmark_returns.to_numpy()
+
+    var_95 = float(np.percentile(portfolio_returns, 5) * 100)
+    var_99 = float(np.percentile(portfolio_returns, 1) * 100)
+    tail_losses = portfolio_returns[portfolio_returns <= np.percentile(portfolio_returns, 5)]
+    cvar_95 = float(tail_losses.mean() * 100) if len(tail_losses) else var_95
+    var_benchmark = float(np.percentile(benchmark_array, 5) * 100)
+
+    cumulative = np.cumprod(1 + portfolio_returns)
+    running_max = np.maximum.accumulate(cumulative)
+    max_drawdown = float(((cumulative - running_max) / running_max).min() * 100)
+
+    beta = float(np.cov(portfolio_returns, benchmark_array)[0, 1] / np.var(benchmark_array))
+    tracking_error = float(
+        (portfolio_returns - benchmark_array).std(ddof=1) * np.sqrt(TRADING_DAYS_PER_YEAR) * 100
+    )
+
     return {
         "title": "Risk Analytics",
         "var_95_1d": round(var_95, 2),
         "var_99_1d": round(var_99, 2),
-        "var_benchmark": -2.31,
-        "cvar_95": round(var_95 * 1.3, 2),
-        "max_drawdown": -12.4,
-        "beta": 0.87,
-        "tracking_error": 2.1,
+        "var_benchmark": round(var_benchmark, 2),
+        "cvar_95": round(cvar_95, 2),
+        "max_drawdown": round(max_drawdown, 1),
+        "beta": round(beta, 2),
+        "tracking_error": round(tracking_error, 1),
     }
 
 

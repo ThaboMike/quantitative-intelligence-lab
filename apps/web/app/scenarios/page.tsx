@@ -9,13 +9,13 @@ export default function ScenariosPage() {
         Forecasting, Monte Carlo simulation, Bayesian models, VAR, and stress
         testing for institutional risk management.
       </p>
-      <GlassCard accent="purple">
+      <GlassCard>
         <h2 className="mb-2 text-lg font-semibold">Rate Shock Stress Test</h2>
         <p className="mb-4 text-sm text-qil-muted">
           Multi-factor stress scenario examining portfolio sensitivity to parallel
           yield curve shifts and credit spread widening.
         </p>
-        <Link href="/research/" className="text-sm text-qil-purple hover:underline">
+        <Link href="/research/" className="text-sm text-qil-accent hover:underline">
           View scenario report →
         </Link>
       </GlassCard>

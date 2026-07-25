@@ -4,14 +4,14 @@ import { GlassCard } from "@/components/layout/GlassCard";
 export default function PensionPaperPage() {
   return (
     <div className="mx-auto max-w-7xl px-6 py-12">
-      <Link href="/research/" className="mb-4 inline-block text-sm text-qil-blue hover:underline">
+      <Link href="/research/" className="mb-4 inline-block text-sm text-qil-accent hover:underline">
         ← Back to Research
       </Link>
       <h1 className="mb-2 text-3xl font-bold">
         Pension Funding Ratio Dynamics Under Stochastic Discount Rates
       </h1>
       <p className="mb-8 text-qil-muted">Working Paper · Quantitative Intelligence Lab · June 2026</p>
-      <GlassCard className="prose prose-invert max-w-none">
+      <GlassCard className="max-w-none">
         <h2 className="text-xl font-semibold text-qil-primary">Abstract</h2>
         <p className="text-qil-muted">
           This working paper examines pension funding ratio dynamics under stochastic

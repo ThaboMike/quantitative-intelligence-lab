@@ -10,8 +10,7 @@ install:
 	docker compose build
 
 lint:
-	docker compose run --rm --no-deps precompute python -c "print('lint placeholder')"
-	docker run --rm -v "$(PWD)/apps/web:/app" -w /app node:20-alpine sh -c "npm install && npm run lint" || true
+	docker run --rm -v "$(PWD)/apps/web:/app" -w /app node:20-alpine sh -c "npm ci && npm run lint"
 
 test:
 	docker compose run --rm --no-deps precompute python -m pytest packages/qil-core/tests -v 2>/dev/null || \

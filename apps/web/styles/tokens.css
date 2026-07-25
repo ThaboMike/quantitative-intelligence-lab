@@ -1,13 +1,54 @@
+/*
+ * Minimalist black & white design system with a single accent color.
+ * Light theme is the default (`:root`); dark theme overrides via `.dark`
+ * (toggled by next-themes on the `html` element). Green/red stay reserved
+ * for semantic gain/loss indicators, never decorative branding.
+ */
+
 :root {
-  --bg-base: #0a0e1a;
-  --glass-bg: rgba(255, 255, 255, 0.05);
-  --glass-border: rgba(255, 255, 255, 0.12);
-  --glass-blur: 12px;
-  --chart-positive: #2dd4bf;
-  --chart-purple: #a78bfa;
-  --chart-blue: #60a5fa;
-  --text-primary: #f1f5f9;
-  --text-muted: #94a3b8;
-  --accent-glow-blue: rgba(96, 165, 250, 0.15);
-  --accent-glow-purple: rgba(167, 139, 250, 0.15);
+  --bg-base: #fafafa;
+  --bg-elevated: #ffffff;
+  --card-bg: rgba(10, 10, 10, 0.02);
+  --card-border: rgba(10, 10, 10, 0.09);
+  --card-hover-border: rgba(37, 99, 235, 0.35);
+  --nav-bg: rgba(250, 250, 250, 0.75);
+  --hairline: rgba(10, 10, 10, 0.08);
+
+  --text-primary: #0a0a0a;
+  --text-muted: #52525b;
+  --text-faint: #a1a1aa;
+
+  --accent: #2563eb;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgba(37, 99, 235, 0.1);
+  --accent-glow: rgba(37, 99, 235, 0.08);
+
+  --positive: #15803d;
+  --positive-soft: rgba(21, 128, 61, 0.1);
+  --negative: #b91c1c;
+  --negative-soft: rgba(185, 28, 28, 0.1);
+}
+
+.dark {
+  --bg-base: #0a0a0a;
+  --bg-elevated: #121214;
+  --card-bg: rgba(255, 255, 255, 0.035);
+  --card-border: rgba(255, 255, 255, 0.1);
+  --card-hover-border: rgba(59, 130, 246, 0.4);
+  --nav-bg: rgba(10, 10, 10, 0.75);
+  --hairline: rgba(255, 255, 255, 0.1);
+
+  --text-primary: #fafafa;
+  --text-muted: #a1a1aa;
+  --text-faint: #52525b;
+
+  --accent: #3b82f6;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgba(59, 130, 246, 0.16);
+  --accent-glow: rgba(59, 130, 246, 0.14);
+
+  --positive: #22c55e;
+  --positive-soft: rgba(34, 197, 94, 0.14);
+  --negative: #f87171;
+  --negative-soft: rgba(248, 113, 113, 0.14);
 }

@@ -6,6 +6,10 @@
 
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
 
+* {
+  border-color: var(--hairline);
+}
+
 html,
 body {
   background: var(--bg-base);
@@ -13,44 +17,66 @@ body {
   font-family: "Inter", system-ui, sans-serif;
 }
 
+body {
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
 .qil-bg {
-  background: radial-gradient(ellipse 80% 60% at 70% 20%, var(--accent-glow-blue), transparent 50%),
-    radial-gradient(ellipse 60% 50% at 20% 80%, var(--accent-glow-purple), transparent 50%),
-    linear-gradient(180deg, #0f172a 0%, #0a0e1a 40%, #000000 100%);
+  background: radial-gradient(ellipse 70% 50% at 85% 0%, var(--accent-glow), transparent 55%), var(--bg-base);
   min-height: 100vh;
 }
 
+/* Flat, hairline-bordered cards — no blur, minimal shadow. */
 .glass {
-  background: var(--glass-bg);
-  backdrop-filter: blur(var(--glass-blur));
-  -webkit-backdrop-filter: blur(var(--glass-blur));
-  border: 1px solid var(--glass-border);
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
+.glass:hover {
+  border-color: var(--card-hover-border);
+}
+
+/* Sticky nav keeps a subtle frosted effect; content cards stay flat. */
 .glass-nav {
-  background: rgba(10, 14, 26, 0.7);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--glass-border);
+  background: var(--nav-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--hairline);
 }
 
 .glass-btn {
-  @apply glass rounded-lg px-6 py-3 font-medium transition-all duration-200;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  font-weight: 500;
+  font-size: 0.875rem;
+  transition: all 0.15s ease;
+  border: 1px solid var(--hairline);
+  color: var(--text-primary);
 }
 
 .glass-btn:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.2);
+  border-color: var(--card-hover-border);
 }
 
-.glass-btn-blue {
-  box-shadow: 0 0 20px rgba(96, 165, 250, 0.2);
-  border-color: rgba(96, 165, 250, 0.3);
+.glass-btn-accent {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
 }
 
-.glass-btn-purple {
-  box-shadow: 0 0 20px rgba(167, 139, 250, 0.2);
-  border-color: rgba(167, 139, 250, 0.3);
+.glass-btn-accent:hover {
+  opacity: 0.9;
+  border-color: var(--accent);
+}
+
+.qil-badge {
+  display: inline-block;
+  border-radius: 9999px;
+  border: 1px solid var(--hairline);
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
 }
 
 .kpi-value {

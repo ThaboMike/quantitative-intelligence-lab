@@ -23,13 +23,10 @@ export default function AnalyticsPage() {
       </p>
       <div className="grid gap-6 md:grid-cols-2">
         {demos.map((demo) => (
-          <GlassCard key={demo.title} accent="teal">
+          <GlassCard key={demo.title}>
             <h2 className="mb-2 text-lg font-semibold">{demo.title}</h2>
             <p className="mb-4 text-sm text-qil-muted">{demo.description}</p>
-            <Link
-              href={demo.href}
-              className="glass-btn glass-btn-blue inline-block text-sm"
-            >
+            <Link href={demo.href} className="glass-btn glass-btn-accent inline-block text-sm">
               Open Demo
             </Link>
           </GlassCard>

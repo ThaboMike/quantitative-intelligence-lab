@@ -23,14 +23,11 @@ export default function ResearchPage() {
           <GlassCard key={paper.title}>
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
-                <span className="text-xs font-medium text-qil-blue">{paper.type}</span>
+                <span className="text-xs font-medium text-qil-accent">{paper.type}</span>
                 <h2 className="mt-1 text-lg font-semibold">{paper.title}</h2>
                 <p className="text-sm text-qil-muted">{paper.date}</p>
               </div>
-              <Link
-                href={paper.href}
-                className="glass-btn glass-btn-blue text-sm"
-              >
+              <Link href={paper.href} className="glass-btn glass-btn-accent text-sm">
                 Read Paper
               </Link>
             </div>

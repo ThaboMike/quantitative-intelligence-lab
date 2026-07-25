@@ -1,32 +1,37 @@
-"""Portfolio analytics."""
+"""Portfolio analytics grounded in real historical market data."""
 
 import json
 from pathlib import Path
 
 import numpy as np
 
-from qil_core.paths import web_data_dir, ensure_dir
+from qil_analytics._market import (
+    annualized_sharpe,
+    benchmark_daily_returns,
+    portfolio_daily_returns,
+)
+from qil_core.paths import ensure_dir, web_data_dir
 
 
-def _generate_performance_series(n: int = 120) -> list[dict]:
-    rng = np.random.default_rng(42)
-    value = 100.0
-    series = []
-    for i in range(n):
-        value *= 1 + rng.normal(0.0008, 0.012)
-        series.append({"month": i, "value": round(value, 2)})
-    return series
+def _rebased_performance_series(returns: np.ndarray, start: float = 100.0) -> list[dict]:
+    levels = start * np.cumprod(1 + returns)
+    return [{"month": i, "value": round(float(v), 2)} for i, v in enumerate(levels)]
 
 
 def portfolio_summary() -> dict:
-    series = _generate_performance_series()
+    benchmark_returns = benchmark_daily_returns()
+    portfolio_returns = portfolio_daily_returns(benchmark_returns)
+
+    series = _rebased_performance_series(portfolio_returns)
     current = series[-1]["value"]
+    period_return_pct = current - 100.0
+
     return {
         "title": "Portfolio Overview",
         "aum": "$28.74B",
-        "aum_change": "+3.62%",
-        "sharpe_ratio": 1.24,
-        "sharpe_benchmark": 0.82,
+        "aum_change": f"{period_return_pct:+.2f}%",
+        "sharpe_ratio": round(annualized_sharpe(portfolio_returns), 2),
+        "sharpe_benchmark": round(annualized_sharpe(benchmark_returns.to_numpy()), 2),
         "performance": series,
         "current_value": current,
     }

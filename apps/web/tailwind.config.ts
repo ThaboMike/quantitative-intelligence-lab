@@ -1,6 +1,7 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
+  darkMode: "class",
   content: [
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -9,22 +10,28 @@ const config: Config = {
     extend: {
       colors: {
         qil: {
-          base: "#0a0e1a",
-          glass: "rgba(255,255,255,0.05)",
-          border: "rgba(255,255,255,0.12)",
-          teal: "#2dd4bf",
-          purple: "#a78bfa",
-          blue: "#60a5fa",
-          muted: "#94a3b8",
-          primary: "#f1f5f9",
+          base: "var(--bg-base)",
+          elevated: "var(--bg-elevated)",
+          card: "var(--card-bg)",
+          border: "var(--card-border)",
+          "border-hover": "var(--card-hover-border)",
+          hairline: "var(--hairline)",
+          primary: "var(--text-primary)",
+          muted: "var(--text-muted)",
+          faint: "var(--text-faint)",
+          accent: "var(--accent)",
+          "accent-contrast": "var(--accent-contrast)",
+          "accent-soft": "var(--accent-soft)",
+          "accent-glow": "var(--accent-glow)",
+          positive: "var(--positive)",
+          "positive-soft": "var(--positive-soft)",
+          negative: "var(--negative)",
+          "negative-soft": "var(--negative-soft)",
         },
       },
       fontFamily: {
         sans: ["Inter", "system-ui", "sans-serif"],
         mono: ["JetBrains Mono", "ui-monospace", "monospace"],
-      },
-      backdropBlur: {
-        glass: "12px",
       },
     },
   },

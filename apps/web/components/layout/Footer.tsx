@@ -8,7 +8,7 @@ const ticker = [
 
 export function Footer() {
   return (
-    <footer className="glass border-t border-qil-border">
+    <footer className="glass border-t border-qil-hairline">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-3 text-xs text-qil-muted">
         <div className="flex flex-wrap items-center gap-6">
           {ticker.map((item) => (
@@ -19,9 +19,9 @@ export function Footer() {
                 <span
                   className={
                     item.positive === true
-                      ? "text-qil-teal"
+                      ? "text-qil-positive"
                       : item.positive === false
-                        ? "text-red-400"
+                        ? "text-qil-negative"
                         : ""
                   }
                 >
@@ -29,7 +29,7 @@ export function Footer() {
                 </span>
               )}
               {item.positive === true && !item.change && (
-                <span className="text-qil-teal">{item.value}</span>
+                <span className="text-qil-positive">{item.value}</span>
               )}
             </span>
           ))}
